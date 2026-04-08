@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #7F77DD;
+      --purple-light: #EEEDFE;
+      --teal: #1D9E75;
+      --teal-light: #E1F5EE;
+      --coral: #D85A30;
+      --coral-light: #FAECE7;
+      --pink: #D4537E;
+      --pink-light: #FBEAF0;
+      --blue: #378ADD;
+      --blue-light: #E6F1FB;
+      --amber: #BA7517;
+      --amber-light: #FAEEDA;
+      --bg: #0d0d14;
+      --bg2: #13131e;
+      --bg3: #1a1a28;
+      --text: #f0eeff;
+      --text2: #a09dc0;
+      --border: rgba(127,119,221,0.2);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,13,20,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo { font-size: 20px; font-weight: 800; color: var(--purple); letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text2); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); opacity: 0.12; pointer-events: none;
+    }
+    .blob1 { width: 500px; height: 500px; background: var(--purple); top: -100px; right: -100px; }
+    .blob2 { width: 400px; height: 400px; background: var(--teal); bottom: -50px; left: -100px; }
+
+    .hero-inner { max-width: 700px; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: 13px; color: var(--purple); font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); display: inline-block; }
+    .hero-title {
+      font-size: clamp(36px, 6vw, 68px);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -2px; margin-bottom: 20px;
+    }
+    .hero-title .accent { color: var(--purple); }
+    .hero-sub { font-size: 18px; color: var(--text2); max-width: 520px; margin-bottom: 36px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 12px 28px; border-radius: 10px;
+      background: var(--purple); color: #fff;
+      font-weight: 600; font-size: 15px;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-outline {
+      padding: 12px 28px; border-radius: 10px;
+      background: transparent; color: var(--text);
+      font-weight: 600; font-size: 15px;
+      text-decoration: none; border: 1px solid var(--border); cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--purple); }
+
+    /* SECTIONS */
+    section { padding: 80px 5%; }
+    .section-tag {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 2px; color: var(--purple); margin-bottom: 8px;
+    }
+    .section-title { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
+    .section-sub { font-size: 16px; color: var(--text2); max-width: 520px; margin-bottom: 48px; }
+
+    /* ABOUT */
+    #about { background: var(--bg2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .about-avatar {
+      aspect-ratio: 1;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--purple) 0%, var(--teal) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 72px; max-width: 300px;
+    }
+    .about-text p { color: var(--text2); margin-bottom: 16px; }
+    .about-stats { display: flex; gap: 24px; margin-top: 28px; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--purple); }
+    .stat-label { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+    /* SKILLS */
+    #skills { background: var(--bg); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
+    .skill-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--purple); transform: translateY(-3px); }
+    .skill-icon { font-size: 28px; }
+    .skill-name { font-size: 13px; font-weight: 600; color: var(--text2); }
+    .skill-bar-wrap { width: 100%; height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .skill-bar { height: 100%; border-radius: 99px; background: var(--purple); }
+
+    /* PROJECTS */
+    #projects { background: var(--bg2); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .project-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px;
+      display: flex; flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: var(--purple); transform: translateY(-4px); }
+    .project-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 100px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .tag-purple { background: var(--purple-light); color: var(--purple); }
+    .tag-teal { background: var(--teal-light); color: var(--teal); }
+    .tag-coral { background: var(--coral-light); color: var(--coral); }
+    .tag-blue { background: var(--blue-light); color: var(--blue); }
+    .project-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+    .project-desc { font-size: 14px; color: var(--text2); flex: 1; margin-bottom: 20px; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .stack-pill {
+      padding: 3px 10px; border-radius: 100px;
+      background: var(--bg2); border: 1px solid var(--border);
+      font-size: 11px; color: var(--text2); font-weight: 500;
+    }
+    .project-links { display: flex; gap: 10px; }
+    .project-link {
+      padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--border); color: var(--text2);
+      transition: all 0.2s;
+    }
+    .project-link:hover { border-color: var(--purple); color: var(--text); }
+    .project-link.primary { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    /* CONTACT */
+    #contact { background: var(--bg); }
+    .contact-card {
+      max-width: 600px;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 24px; padding: 48px;
+    }
+    .contact-card p { color: var(--text2); margin-bottom: 32px; }
+    .contact-list { display: flex; flex-direction: column; gap: 14px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 18px; border-radius: 12px;
+      background: var(--bg2); border: 1px solid var(--border);
+      text-decoration: none; color: var(--text);
+      font-size: 14px; font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .contact-item:hover { border-color: var(--purple); }
+    .contact-icon { font-size: 20px; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text2); font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-avatar { max-width: 200px; }
+      nav { padding: 0 4%; }
+      .nav-links { gap: 20px; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">&lt;YourName /&gt;</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span></span> Available for work</div>
+    <h1 class="hero-title">
+      Hi, I'm <span class="accent">Your Name</span><br/>
+      Web Developer
+    </h1>
+    <p class="hero-sub">
+      I build modern, fast, and beautiful web experiences. Passionate about clean code and great UX.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-avatar">👨‍💻</div>
+    <div class="about-text">
+      <div class="section-tag">About Me</div>
+      <h2 class="section-title">A Bit About Myself</h2>
+      <p>Halo! Saya seorang Web Developer yang passionate dalam membangun aplikasi web modern. Saya suka belajar teknologi baru dan menyelesaikan masalah dengan kode yang elegan.</p>
+      <p>Ketika tidak coding, saya suka membaca artikel tech, bermain game, atau menjelajahi alam.</p>
+      <div class="about-stats">
+        <div class="stat"><div class="stat-num">2+</div><div class="stat-label">Years Exp</div></div>
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Projects</div></div>
+        <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Clients</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">Skills</div>
+  <h2 class="section-title">What I Work With</h2>
+  <p class="section-sub">Teknologi dan tools yang saya gunakan sehari-hari.</p>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-icon">🌐</div><div class="skill-name">HTML/CSS</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">⚡</div><div class="skill-name">JavaScript</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">⚛️</div><div class="skill-name">React</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">🟢</div><div class="skill-name">Node.js</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">🗄️</div><div class="skill-name">MySQL</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">🐙</div><div class="skill-name">Git</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">🐳</div><div class="skill-name">Docker</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:60%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">🎨</div><div class="skill-name">Figma</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:72%"></div></div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">Projects</div>
+  <h2 class="section-title">My Work</h2>
+  <p class="section-sub">Beberapa project yang pernah saya buat.</p>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-tag tag-purple">Web App</div>
+      <div class="project-title">E-Commerce Platform</div>
+      <div class="project-desc">Aplikasi toko online lengkap dengan fitur keranjang, checkout, dan dashboard admin.</div>
+      <div class="project-stack">
+        <span class="stack-pill">React</span>
+        <span class="stack-pill">Node.js</span>
+        <span class="stack-pill">MySQL</span>
+      </div>
+      <div class="project-links">
+        <a href="#" class="project-link primary">Live Demo</a>
+        <a href="#" class="project-link">GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag tag-teal">Mobile First</div>
+      <div class="project-title">Task Manager App</div>
+      <div class="project-desc">Aplikasi manajemen tugas dengan fitur drag-and-drop, reminder, dan kolaborasi tim.</div>
+      <div class="project-stack">
+        <span class="stack-pill">Vue.js</span>
+        <span class="stack-pill">Firebase</span>
+        <span class="stack-pill">Tailwind</span>
+      </div>
+      <div class="project-links">
+        <a href="#" class="project-link primary">Live Demo</a>
+        <a href="#" class="project-link">GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag tag-coral">API</div>
+      <div class="project-title">REST API Service</div>
+      <div class="project-desc">RESTful API untuk aplikasi social media dengan autentikasi JWT dan rate limiting.</div>
+      <div class="project-stack">
+        <span class="stack-pill">Express</span>
+        <span class="stack-pill">MongoDB</span>
+        <span class="stack-pill">JWT</span>
+      </div>
+      <div class="project-links">
+        <a href="#" class="project-link primary">Docs</a>
+        <a href="#" class="project-link">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Contact</div>
+  <h2 class="section-title">Get In Touch</h2>
+  <div class="contact-card">
+    <p>Saya terbuka untuk freelance, kolaborasi, atau sekadar ngobrol soal tech. Jangan ragu untuk reach out!</p>
+    <div class="contact-list">
+      <a href="mailto:your@email.com" class="contact-item">
+        <span class="contact-icon">✉️</span> your@email.com
+      </a>
+      <a href="https://github.com/yourusername" class="contact-item">
+        <span class="contact-icon">🐙</span> github.com/yourusername
+      </a>
+      <a href="https://linkedin.com/in/yourusername" class="contact-item">
+        <span class="contact-icon">💼</span> linkedin.com/in/yourusername
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with ❤️ by Your Name &mdash; 2026</p>
+</footer>
+
+</body>
+</html>
